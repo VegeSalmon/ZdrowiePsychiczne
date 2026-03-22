@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jak śpisz? Dane z Twojej szkoły.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #111010;
+  --paper: #F5F0E8;
+  --red: #C8102E;
+  --red-pale: #F7D6DC;
+  --gray: #888;
+  --gray-light: #DDD8CE;
+  --green: #1A6B3A;
+  --green-pale: #C8E6D4;
+  --orange: #C05A00;
+  --orange-pale: #FADDBA;
+  --col: 680px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* PROGRESS BAR */
+#progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: var(--red); width: 0%; z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 40px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--gray-light);
+}
+nav .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink);
+}
+nav .nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+nav .nav-links a {
+  font-size: 13px; color: var(--gray);
+  text-decoration: none; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+nav .nav-links a:hover { color: var(--ink); }
+
+/* SECTIONS */
+section {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+section.full {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* RULE */
+.rule {
+  width: 40px; height: 3px;
+  background: var(--red);
+  margin-bottom: 24px;
+}
+
+.overline {
+  font-size: 12px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--red);
+  font-weight: 600; margin-bottom: 10px;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero {
+  max-width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  padding: 0;
+  margin-top: 53px;
+}
+
+.hero-left {
+  padding: 80px 60px 80px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--gray-light);
+}
+
+.hero-left .kicker {
+  font-size: 12px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--red);
+  font-weight: 600; margin-bottom: 20px;
+}
+
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.hero-left h1 em {
+  font-style: italic; color: var(--red);
+}
+
+.hero-left p {
+  font-size: 17px; color: #444;
+  max-width: 440px; line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.hero-right {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  background: var(--ink);
+  padding: 60px;
+  gap: 1px;
+}
+
+.hero-stat {
+  width: 100%;
+  padding: 32px 40px;
+  border-bottom: 1px solid #333;
+  display: flex; align-items: baseline; gap: 16px;
+}
+.hero-stat:last-child { border-bottom: none; }
+
+.hero-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px; font-weight: 900; line-height: 1;
+  color: var(--paper);
+}
+.hero-stat .num.red { color: var(--red); }
+.hero-stat .num.green { color: #4ADE80; }
+
+.hero-stat .desc {
+  font-size: 14px; color: #AAA; line-height: 1.4;
+  max-width: 160px;
+}
+
+/* scroll hint */
+.scroll-hint {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; letter-spacing: 0.1em; color: var(--gray);
+  text-transform: uppercase;
+}
+.scroll-hint::before {
+  content: '';
+  display: block; width: 24px; height: 1px;
+  background: var(--gray);
+}
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.chapter-divider {
+  max-width: 100%; padding: 0;
+  border-top: 1px solid var(--gray-light);
+  border-bottom: 1px solid var(--gray-light);
+  background: var(--ink);
+}
+.chapter-divider-inner {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 24px 24px;
+  display: flex; align-items: baseline; gap: 20px;
+}
+.chapter-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px; color: var(--red);
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+.chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--paper);
+}
+
+/* ══════════════════════════════════════
+   PROSE
+══════════════════════════════════════ */
+.lead {
+  font-family: 'Source Serif 4', serif;
+  font-size: 22px; line-height: 1.65;
+  color: #222; margin-bottom: 32px;
+}
+
+.body-text {
+  font-size: 17px; line-height: 1.75;
+  color: #333; margin-bottom: 20px;
+}
+
+/* ══════════════════════════════════════
+   SLEEP CHART
+══════════════════════════════════════ */
+.sleep-chart {
+  margin: 48px 0;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 50px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  font-size: 13px; color: var(--gray);
+  text-align: right; white-space: nowrap;
+}
+
+.bar-track {
+  height: 28px;
+  background: var(--gray-light);
+  position: relative; overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%; width: 0%;
+  transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  position: relative;
+}
+
+.bar-fill::after {
+  content: attr(data-label);
+  position: absolute; right: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px; font-weight: 600;
+  color: white; white-space: nowrap;
+}
+
+.bar-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700;
+}
+
+.bar-fill.red   { background: var(--red); }
+.bar-fill.orange { background: var(--orange); }
+.bar-fill.green { background: var(--green); }
+.bar-pct.red    { color: var(--red); }
+.bar-pct.orange { color: var(--orange); }
+.bar-pct.green  { color: var(--green); }
+
+.chart-note {
+  font-size: 13px; color: var(--gray);
+  border-left: 2px solid var(--gray-light);
+  padding-left: 12px; margin-top: 16px;
+  font-style: italic;
+}
+
+/* ══════════════════════════════════════
+   PULL QUOTE
+══════════════════════════════════════ */
+.pull-quote {
+  border-left: 4px solid var(--red);
+  padding: 20px 0 20px 32px;
+  margin: 48px 0;
+}
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700;
+  line-height: 1.3; color: var(--ink);
+}
+.pull-quote .attribution {
+  font-size: 13px; color: var(--gray);
+  margin-top: 10px; letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════════════
+   REACTION COMPARISON
+══════════════════════════════════════ */
+.reaction-vis {
+  margin: 48px 0;
+  border: 1px solid var(--gray-light);
+}
+
+.reaction-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-light);
+  font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gray);
+}
+
+.reaction-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.reaction-col {
+  padding: 28px 24px;
+}
+.reaction-col:first-child {
+  border-right: 1px solid var(--gray-light);
+}
+
+.reaction-col .tag {
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; font-weight: 600;
+  margin-bottom: 8px;
+}
+.reaction-col.bad .tag  { color: var(--red); }
+.reaction-col.good .tag { color: var(--green); }
+
+.reaction-col .ms {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900;
+  line-height: 1;
+}
+.reaction-col.bad .ms  { color: var(--red); }
+.reaction-col.good .ms { color: var(--green); }
+
+.reaction-col .context {
+  font-size: 13px; color: var(--gray);
+  margin-top: 6px; line-height: 1.4;
+}
+
+.reaction-diff {
+  padding: 16px 20px;
+  border-top: 1px solid var(--gray-light);
+  background: #F9F5ED;
+  display: flex; align-items: center; gap: 12px;
+}
+.reaction-diff .diff-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700; color: var(--red);
+}
+.reaction-diff .diff-text {
+  font-size: 14px; color: var(--gray); line-height: 1.3;
+}
+
+/* ms dot animation */
+.ms-track {
+  margin-top: 16px;
+  height: 6px;
+  background: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+.ms-dot {
+  position: absolute; top: 0; left: 0;
+  height: 100%; background: currentColor;
+  width: 0%;
+  transition: width 1.5s cubic-bezier(.16,1,.3,1) 0.3s;
+}
+
+/* ══════════════════════════════════════
+   SEROTONIN QUIZ
+══════════════════════════════════════ */
+.quiz-section {
+  margin: 48px 0;
+}
+
+.quiz-q {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  line-height: 1.3; margin-bottom: 24px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quiz-btn {
+  padding: 18px 20px;
+  border: 1px solid var(--gray-light);
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 16px;
+  text-align: left;
+  transition: all 0.15s;
+  color: var(--ink);
+}
+
+.quiz-btn:hover { border-color: var(--ink); background: #F0EBE0; }
+.quiz-btn.correct { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+.quiz-btn.wrong   { border-color: var(--red); background: var(--red-pale); color: var(--red); }
+.quiz-btn:disabled { cursor: default; }
+
+.quiz-result {
+  display: none;
+  padding: 20px;
+  border-left: 4px solid var(--green);
+  background: var(--green-pale);
+  font-size: 15px; line-height: 1.6;
+}
+.quiz-result.wrong-result {
+  border-color: var(--red); background: var(--red-pale);
+}
+.quiz-result.visible { display: block; }
+
+.quiz-result .result-stat {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  display: block; margin-bottom: 6px;
+}
+
+/* ══════════════════════════════════════
+   SLEEP CALCULATOR
+══════════════════════════════════════ */
+.calculator {
+  border: 1px solid var(--gray-light);
+  padding: 36px;
+  margin: 48px 0;
+}
+
+.calc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.calc-row {
+  display: flex; align-items: center; gap: 16px;
+  flex-wrap: wrap; margin-bottom: 20px;
+}
+
+.calc-label {
+  font-size: 15px; color: var(--gray);
+  white-space: nowrap;
+}
+
+.calc-input {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  border: none; border-bottom: 2px solid var(--ink);
+  background: transparent; color: var(--ink);
+  width: 90px; text-align: center;
+  outline: none; cursor: pointer;
+}
+
+.calc-input:focus { border-color: var(--red); color: var(--red); }
+
+.calc-result {
+  padding: 20px;
+  background: var(--ink); color: var(--paper);
+  display: none;
+}
+.calc-result.visible { display: block; }
+.calc-result .result-time {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 900; color: #4ADE80;
+}
+.calc-result p { font-size: 14px; color: #AAA; margin-top: 6px; }
+
+/* ══════════════════════════════════════
+   FACTS GRID
+══════════════════════════════════════ */
+.facts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 48px 0;
+  border: 1px solid var(--gray-light);
+  background: var(--gray-light);
+}
+
+.fact-cell {
+  background: var(--paper);
+  padding: 28px 24px;
+}
+
+.fact-cell .fact-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 900;
+  line-height: 1; margin-bottom: 8px;
+}
+.fact-cell .fact-num.red    { color: var(--red); }
+.fact-cell .fact-num.green  { color: var(--green); }
+.fact-cell .fact-num.orange { color: var(--orange); }
+.fact-cell .fact-num.ink    { color: var(--ink); }
+
+.fact-cell .fact-label {
+  font-size: 14px; color: var(--gray); line-height: 1.4;
+}
+
+/* ══════════════════════════════════════
+   THREE THINGS
+══════════════════════════════════════ */
+.three-things {
+  margin: 48px 0;
+  counter-reset: things;
+}
+
+.thing {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--gray-light);
+  align-items: start;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+.thing:first-child { border-top: 1px solid var(--gray-light); }
+.thing.visible { opacity: 1; transform: none; }
+
+.thing-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 900;
+  color: var(--gray-light); line-height: 1;
+  padding-top: 2px;
+}
+
+.thing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.thing-body {
+  font-size: 15px; color: #555; line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   PARADOX
+══════════════════════════════════════ */
+.paradox {
+  margin: 48px 0;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+  border: 1px solid var(--gray-light);
+}
+
+.paradox-side {
+  padding: 36px 32px;
+}
+
+.paradox-divider {
+  background: var(--gray-light);
+}
+
+.paradox-side .big {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; font-weight: 900;
+  line-height: 1; display: block;
+}
+
+.paradox-side:first-child .big { color: var(--green); }
+.paradox-side:last-child  .big { color: var(--red); }
+
+.paradox-side .label {
+  font-size: 13px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray);
+  margin-top: 8px; margin-bottom: 4px;
+}
+.paradox-side .sublabel {
+  font-size: 15px; color: var(--ink);
+}
+
+/* ══════════════════════════════════════
+   PERSONAL SLEEP TEST
+══════════════════════════════════════ */
+.sleep-test {
+  margin: 48px 0;
+  border: 1px solid var(--gray-light);
+}
+
+.sleep-test-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--gray-light);
+  font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gray);
+}
+
+.sleep-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.sleep-opt {
+  padding: 24px 16px;
+  border-right: 1px solid var(--gray-light);
+  text-align: center; cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: none; border-top: none;
+  background: transparent; width: 100%;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.sleep-opt:last-child { border-right: none; }
+.sleep-opt:hover { background: #F0EBE0; }
+.sleep-opt:focus { outline: 2px solid var(--red); outline-offset: -2px; }
+
+.sleep-opt .opt-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700;
+  display: block; margin-bottom: 4px;
+}
+
+.sleep-opt .opt-label {
+  font-size: 11px; color: var(--gray); letter-spacing: 0.05em;
+}
+
+.sleep-feedback {
+  display: none;
+  padding: 28px 24px;
+  border-top: 1px solid var(--gray-light);
+}
+.sleep-feedback.visible { display: block; }
+
+.sleep-feedback .feedback-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.sleep-feedback .feedback-body {
+  font-size: 15px; color: #555; line-height: 1.6;
+}
+
+.sleep-feedback .bar-compare {
+  margin-top: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.compare-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.compare-label { font-size: 12px; color: var(--gray); width: 70px; }
+.compare-bar {
+  height: 16px; background: var(--gray-light); flex: 1;
+  position: relative; overflow: hidden;
+}
+.compare-fill {
+  height: 100%; background: var(--red);
+  transition: width 1s ease 0.2s;
+}
+.compare-fill.you { background: var(--ink); }
+.compare-val {
+  font-size: 12px; font-weight: 600;
+  color: var(--ink); width: 50px;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--gray-light);
+  padding: 40px 24px;
+  max-width: var(--col);
+  margin: 0 auto;
+}
+footer p {
+  font-size: 13px; color: var(--gray);
+  line-height: 1.6;
+}
+footer a { color: var(--gray); }
+
+/* ══════════════════════════════════════
+   FADE IN ON SCROLL
+══════════════════════════════════════ */
+.fade-in {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* ══════════════════════════════════════
+   MOBILE
+══════════════════════════════════════ */
+@media (max-width: 720px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 60px 24px 40px; border-right: none; border-bottom: 1px solid var(--gray-light); }
+  .hero-right { padding: 32px 24px; }
+  .hero-stat .num { font-size: 44px; }
+  .reaction-rows { grid-template-columns: 1fr; }
+  .reaction-col:first-child { border-right: none; border-bottom: 1px solid var(--gray-light); }
+  .facts-grid { grid-template-columns: 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .paradox { grid-template-columns: 1fr; }
+  .paradox-divider { display: none; }
+  .sleep-options { grid-template-columns: repeat(3, 1fr); }
+  .sleep-opt:nth-child(3) { border-right: none; }
+  .sleep-opt:nth-child(4), .sleep-opt:nth-child(5) { border-top: 1px solid var(--gray-light); }
+  nav { padding: 14px 20px; }
+  nav .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <span class="logo">Zdrowie Psychiczne · PCK 2025</span>
+  <ul class="nav-links">
+    <li><a href="#sen">Sen</a></li>
+    <li><a href="#serotonina">Serotonina</a></li>
+    <li><a href="#zmiany">3 zmiany</a></li>
+    <li><a href="#kalkulator">Kalkulator</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="kicker">Wyniki ankiety · 175 uczniów · 2025</div>
+    <h1>Jak się<br><em>naprawdę</em><br>czujesz?</h1>
+    <p>Przeprowadziliśmy anonimową ankietę w naszej szkole. Wyniki są zaskakujące — nie dlatego że są złe, ale dlatego że wszyscy o tym wiemy i nic nie robimy.</p>
+    <div class="scroll-hint">Przewiń żeby zobaczyć dane</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <span class="num red counter" data-target="93">0</span>
+      <span class="desc">procent uczniów śpi mniej niż zalecane 8 godzin</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num counter" data-target="88">0</span>
+      <span class="desc">milisekund wolniej reagujesz gdy śpisz za mało</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num counter" data-target="9">0</span>
+      <span class="desc">procent uczniów wiedziało gdzie powstaje serotonina</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num green">90<span style="font-size:32px">%</span></span>
+      <span class="desc">serotoniny produkowane jest w jelitach, nie w mózgu</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TEST SNU ════════════════════════════════════════════════ -->
+<section>
+  <div class="overline">Zacznij od siebie</div>
+  <div class="rule"></div>
+  <div class="sleep-test fade-in" id="sleep-test-widget">
+    <div class="sleep-test-header">Ile godzin spałeś/aś ostatniej nocy?</div>
+    <div class="sleep-options">
+      <button class="sleep-opt" onclick="showSleepFeedback(this, 4.5)">
+        <span class="opt-h">&lt;5h</span>
+        <span class="opt-label">bardzo mało</span>
+      </button>
+      <button class="sleep-opt" onclick="showSleepFeedback(this, 5.5)">
+        <span class="opt-h">5–6h</span>
+        <span class="opt-label">mało</span>
+      </button>
+      <button class="sleep-opt" onclick="showSleepFeedback(this, 6.5)">
+        <span class="opt-h">6–7h</span>
+        <span class="opt-label">poniżej normy</span>
+      </button>
+      <button class="sleep-opt" onclick="showSleepFeedback(this, 7.5)">
+        <span class="opt-h">7–8h</span>
+        <span class="opt-label">akceptowalne</span>
+      </button>
+      <button class="sleep-opt" onclick="showSleepFeedback(this, 9)">
+        <span class="opt-h">8h+</span>
+        <span class="opt-label">zalecane</span>
+      </button>
+    </div>
+    <div class="sleep-feedback" id="sleep-feedback"></div>
+  </div>
+</section>
+
+<!-- ══ ROZDZIAŁ 1: SEN ══════════════════════════════════════════ -->
+<div class="chapter-divider" id="sen">
+  <div class="chapter-divider-inner">
+    <span class="chapter-num">Rozdział 01</span>
+    <span class="chapter-title">Sen i jego konsekwencje</span>
+  </div>
+</div>
+
+<section>
+  <p class="lead fade-in">
+    Specjaliści zalecają nastolatkom 8–10 godzin snu. W naszej szkole 93% uczniów śpi mniej. To nie jest nowa informacja — ale co ciekawe, 91% uczniów zna tę normę na pamięć.
+  </p>
+
+  <p class="body-text fade-in">
+    Zebraliśmy dane od 175 uczniów. Poniżej widać dokładny rozkład — razem ze wskazaniem, gdzie przebiega zalecana granica.
+  </p>
+
+  <div class="sleep-chart fade-in" id="sleep-chart">
+    <div class="bar-row">
+      <span class="bar-label">mniej niż 5h</span>
+      <div class="bar-track"><div class="bar-fill red" data-width="7" data-label="12 uczniów"></div></div>
+      <span class="bar-pct red">7%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">5–6 godzin</span>
+      <div class="bar-track"><div class="bar-fill red" data-width="32" data-label="56 uczniów"></div></div>
+      <span class="bar-pct red">32%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">6–7 godzin</span>
+      <div class="bar-track"><div class="bar-fill orange" data-width="35" data-label="62 uczniów"></div></div>
+      <span class="bar-pct orange">35%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">7–8 godzin</span>
+      <div class="bar-track"><div class="bar-fill green" data-width="19" data-label="33 uczniów"></div></div>
+      <span class="bar-pct green">19%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">ponad 8 godzin</span>
+      <div class="bar-track"><div class="bar-fill green" data-width="7" data-label="12 uczniów"></div></div>
+      <span class="bar-pct green">7%</span>
+    </div>
+    <p class="chart-note">Zalecane minimum to 8 godzin. Tylko 26% uczniów śpi tyle lub więcej.</p>
+  </div>
+
+  <div class="pull-quote fade-in">
+    <p>Wiemy że powinniśmy spać 8 godzin. Śpi tyle 7% z nas.</p>
+    <span class="attribution">— Paradoks wiedzy i zachowania · dane z ankiety 2025</span>
+  </div>
+
+  <p class="body-text fade-in">
+    Żeby sprawdzić, czy mniej snu faktycznie przekłada się na gorsze funkcjonowanie, wbudowaliśmy w ankietę dwa testy: test czasu reakcji (3 rundy klikania w zielony sygnał) oraz test pamięci krótkotrwałej (5 słów, 20 sekund). Wyniki porównaliśmy z deklarowaną ilością snu.
+  </p>
+
+  <div class="reaction-vis fade-in" id="reaction-vis">
+    <div class="reaction-header">Średni czas reakcji wg kategorii snu</div>
+    <div class="reaction-rows">
+      <div class="reaction-col bad">
+        <div class="tag">Mało snu · poniżej 6h</div>
+        <div class="ms counter-ms" data-target="487">0</div>
+        <div class="ms-track"><div class="ms-dot" style="color: var(--red)" data-width="87"></div></div>
+        <div class="context">68 uczniów · samopoczucie 3,0 / 5</div>
+      </div>
+      <div class="reaction-col good">
+        <div class="tag">Dobrze · 7 godzin i więcej</div>
+        <div class="ms counter-ms" data-target="419">0</div>
+        <div class="ms-track"><div class="ms-dot" style="color: var(--green)" data-width="75"></div></div>
+        <div class="context">45 uczniów · samopoczucie 3,96 / 5</div>
+      </div>
+    </div>
+    <div class="reaction-diff">
+      <span class="diff-num">88 ms</span>
+      <span class="diff-text">różnicy — tyle zajmuje mrugnięcie okiem. W grze to różnica między trafieniem a chybieniem.</span>
+    </div>
+  </div>
+
+  <p class="body-text fade-in">
+    84% uczniów używa telefonu lub komputera w ciągu ostatniej godziny przed snem — regularnie. Niebieskie światło emitowane przez ekrany opóźnia wydzielanie melatoniny, co dosłownie uniemożliwia szybkie zaśnięcie i skraca głęboki sen.
+  </p>
+</section>
+
+<!-- ══ ROZDZIAŁ 2: SEROTONINA ══════════════════════════════════ -->
+<div class="chapter-divider" id="serotonina">
+  <div class="chapter-divider-inner">
+    <span class="chapter-num">Rozdział 02</span>
+    <span class="chapter-title">Jelita i serotonina</span>
+  </div>
+</div>
+
+<section>
+  <p class="lead fade-in">
+    To samo pytanie zadaliśmy 175 uczniom. Tylko 9% odpowiedziało poprawnie.
+  </p>
+
+  <div class="quiz-section fade-in">
+    <div class="quiz-q">Gdzie w organizmie człowieka produkowana jest większość serotoniny — hormonu wpływającego na nastrój?</div>
+    <div class="quiz-options">
+      <button class="quiz-btn" onclick="answerQuiz(this, false)">W mózgu</button>
+      <button class="quiz-btn" onclick="answerQuiz(this, false)">W sercu</button>
+      <button class="quiz-btn" onclick="answerQuiz(this, true)">W jelitach</button>
+      <button class="quiz-btn" onclick="answerQuiz(this, false)">W wątrobie</button>
+    </div>
+    <div class="quiz-result" id="quiz-result"></div>
+  </div>
+
+  <p class="body-text fade-in">
+    Jelita są nazywane „drugim mózgiem" — posiadają własny układ nerwowy z ponad 500 milionami neuronów. Wytwarzają około 90% serotoniny w organizmie. To oznacza, że to co jesz ma bezpośredni wpływ na Twój nastrój, koncentrację i odporność na stres.
+  </p>
+
+  <div class="facts-grid fade-in">
+    <div class="fact-cell">
+      <div class="fact-num red">90%</div>
+      <div class="fact-label">serotoniny produkowane jest w jelitach, nie w mózgu</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num ink">500M</div>
+      <div class="fact-label">neuronów w jelitowym układzie nerwowym</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num orange">9%</div>
+      <div class="fact-label">uczniów wiedziało tę odpowiedź w naszej ankiecie</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num green">4</div>
+      <div class="fact-label">składniki odżywcze o udowodnionym wpływie na nastrój: omega-3, magnez, witamina D, probiotyki</div>
+    </div>
+  </div>
+
+  <p class="body-text fade-in">
+    Praktycznie: fast food i wysoko przetworzone jedzenie zaburza skład mikrobioty jelitowej, co przekłada się na zmniejszoną produkcję serotoniny. Probiotyki (jogurt, kefir, kiszonki) i błonnik (warzywa, owoce, pełne ziarno) wspierają zdrową florę jelitową.
+  </p>
+
+  <div class="pull-quote fade-in">
+    <p>Kiedy jesz źle, czujesz się źle — i to nie jest przypadek ani słabość woli.</p>
+    <span class="attribution">— Oś jelitowo-mózgowa · Carabotti i in., 2015</span>
+  </div>
+</section>
+
+<!-- ══ ROZDZIAŁ 3: STRES ════════════════════════════════════════ -->
+<div class="chapter-divider">
+  <div class="chapter-divider-inner">
+    <span class="chapter-num">Rozdział 03</span>
+    <span class="chapter-title">Stres, gry i ekrany</span>
+  </div>
+</div>
+
+<section>
+  <p class="lead fade-in">
+    82% uczniów czuje stres szkolny kilka razy w tygodniu lub częściej. To niemal 4 na 5 osób w każdej klasie.
+  </p>
+
+  <div class="facts-grid fade-in">
+    <div class="fact-cell">
+      <div class="fact-num red">82%</div>
+      <div class="fact-label">czuje stres szkolny kilka razy w tygodniu lub częściej</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num orange">19%</div>
+      <div class="fact-label">spędza ponad 6h dziennie przy ekranie poza szkołą</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num ink">6,16h</div>
+      <div class="fact-label">tyle średnio śpią uczniowie grający w gry ponad 4h dziennie — najmniej ze wszystkich grup</div>
+    </div>
+    <div class="fact-cell">
+      <div class="fact-num red">31%</div>
+      <div class="fact-label">uczniów wie, że WHO w 2019 roku uznało uzależnienie od gier za oficjalną chorobę</div>
+    </div>
+  </div>
+
+  <p class="body-text fade-in">
+    Ćwiczenia fizyczne to jeden z najlepiej udowodnionych sposobów na redukcję stresu i poprawę nastroju — powodują wydzielanie endorfin i serotoniny. 81% uczniów wie o mechanizmie endorfin. Mimo to aktywność fizyczna poza WF-em wciąż jest niska.
+  </p>
+</section>
+
+<!-- ══ PARADOKS ═══════════════════════════════════════════════════ -->
+<section>
+  <div class="overline">Kluczowy wniosek</div>
+  <div class="rule"></div>
+  <p class="body-text fade-in">To nie jest problem braku wiedzy.</p>
+
+  <div class="paradox fade-in">
+    <div class="paradox-side">
+      <span class="big counter" data-target="91">0</span><span class="big" style="font-size:40px; color: var(--green)">%</span>
+      <div class="label">Wie</div>
+      <div class="sublabel">że nastolatek powinien spać 8–10 godzin</div>
+    </div>
+    <div class="paradox-divider"></div>
+    <div class="paradox-side">
+      <span class="big counter" data-target="7">0</span><span class="big" style="font-size:40px; color: var(--red)">%</span>
+      <div class="label">Robi to</div>
+      <div class="sublabel">faktycznie śpi tyle lub więcej</div>
+    </div>
+  </div>
+
+  <p class="body-text fade-in">
+    Szkoła nie potrzebuje kolejnej lekcji z teorii. Potrzebuje narzędzi do budowania nawyków.
+  </p>
+</section>
+
+<!-- ══ 3 ZMIANY ══════════════════════════════════════════════════ -->
+<div class="chapter-divider" id="zmiany">
+  <div class="chapter-divider-inner">
+    <span class="chapter-num">Rozdział 04</span>
+    <span class="chapter-title">Trzy zmiany od jutra</span>
+  </div>
+</div>
+
+<section>
+  <p class="lead fade-in">
+    Nie musisz zmieniać wszystkiego. Trzy małe nawyki, wprowadzone razem, mają realny wpływ na sen, nastrój i koncentrację.
+  </p>
+
+  <div class="three-things">
+    <div class="thing" id="thing-1">
+      <div class="thing-num">01</div>
+      <div>
+        <div class="thing-title">Telefon 1h przed snem</div>
+        <div class="thing-body">Odłóż go albo włącz tryb czarno-biały. Niebieskie światło blokuje melatoninę — hormon który daje sygnał mózgowi „czas spać". Bez niego zasypiasz później i śpisz płycej. To wyjaśnia dlaczego scrollujesz do 1 w nocy mimo że jesteś zmęczony.</div>
+      </div>
+    </div>
+    <div class="thing" id="thing-2">
+      <div class="thing-num">02</div>
+      <div>
+        <div class="thing-title">Stała godzina zasypiania</div>
+        <div class="thing-body">Nawet o 1 godzinę różnicy w weekendy zaburza rytm dobowy — to tzw. „social jet lag". Mózg lubi przewidywalność. Stała pora zasypiania sprawia że zasypiasz szybciej i budzisz się bardziej wypoczęty, nawet jeśli łączny czas snu się nie zmieni.</div>
+      </div>
+    </div>
+    <div class="thing" id="thing-3">
+      <div class="thing-num">03</div>
+      <div>
+        <div class="thing-title">Zjedz śniadanie</div>
+        <div class="thing-body">36% uczniów nie je śniadania przed szkołą. Jelita rano produkują najwięcej serotoniny — ale tylko jeśli dostaną coś do pracy. Nawet mały posiłek (jogurt, banan, kanapka) poprawia koncentrację i nastrój na kilka godzin. Twój mózg dosłownie działa lepiej.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KALKULATOR ════════════════════════════════════════════════ -->
+<section id="kalkulator">
+  <div class="overline">Narzędzie</div>
+  <div class="rule"></div>
+
+  <div class="calculator fade-in">
+    <div class="calc-title">Kalkulator snu</div>
+    <div class="calc-row">
+      <span class="calc-label">O której musisz wstać?</span>
+      <input class="calc-input" type="time" id="wake-time" value="07:00" oninput="calcSleep()">
+    </div>
+    <div class="calc-result" id="calc-result">
+      <div>Powinieneś/aś zasnąć o</div>
+      <div class="result-time" id="calc-time">—</div>
+      <p id="calc-note">żeby spać pełne 9 godzin (środek zalecanego zakresu 8–10h)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <p>Strona powstała na podstawie anonimowej ankiety przeprowadzonej wśród 175 uczniów w ramach akcji edukacyjnej na temat zdrowia psychicznego. Konkurs PCK „Zdrowe Żywienie" 2025.</p>
+  <br>
+  <p>Źródła: Killgore i in. (2010) · Walker, <em>Why We Sleep</em> (2017) · Carabotti i in. (2015) · WHO ICD-11 (2019) · AASM Sleep Guidelines (2014)</p>
+</footer>
+
+<script>
+// ─── PROGRESS BAR ─────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (window.scrollY / max * 100) + '%';
+});
+
+// ─── COUNTER ANIMATION ────────────────────────────────────
+function animateCounter(el) {
+  const target = +el.dataset.target;
+  const duration = 1200;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(ease * target);
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
+// counter-ms (show "ms" suffix)
+function animateCounterMs(el) {
+  const target = +el.dataset.target;
+  const duration = 1200;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(ease * target) + ' ms';
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = target + ' ms';
+  }
+  requestAnimationFrame(tick);
+}
+
+// ─── INTERSECTION OBSERVER ────────────────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+
+    if (el.classList.contains('fade-in') || el.classList.contains('thing')) {
+      el.classList.add('visible');
+    }
+
+    // bars
+    el.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+      setTimeout(() => bar.style.width = bar.dataset.width + '%', 100);
+    });
+
+    // ms dots
+    el.querySelectorAll('.ms-dot[data-width]').forEach(dot => {
+      setTimeout(() => dot.style.width = dot.dataset.width + '%', 400);
+    });
+
+    // counters
+    el.querySelectorAll('.counter[data-target]').forEach(c => animateCounter(c));
+    el.querySelectorAll('.counter-ms[data-target]').forEach(c => animateCounterMs(c));
+
+    io.unobserve(el);
+  });
+}, { threshold: 0.15 });
+
+// Observe everything
+document.querySelectorAll('.fade-in, .sleep-chart, .reaction-vis, .facts-grid, .paradox, .thing').forEach(el => io.observe(el));
+
+// Hero counters on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stat .counter').forEach(c => animateCounter(c));
+  }, 300);
+});
+
+// ─── SLEEP PERSONAL TEST ──────────────────────────────────
+const sleepData = {
+  4.5: {
+    head: 'Poniżej 5 godzin — to poważny niedobór.',
+    body: 'Tyle snu to więcej niż jedna nieprzespana noc w tygodniu skumulowana razem. Twój czas reakcji jest statystycznie powyżej 500ms, zdolność koncentracji spada o 20–30%. W naszej ankiecie uczniowie śpiący tyle mieli samopoczucie 3,0/5.',
+    you: 50, avg: 87,
+  },
+  5.5: {
+    head: '5–6 godzin — brakuje Ci 2–3 godzin na dobę.',
+    body: 'To najczęstsza odpowiedź w naszej ankiecie — 32% uczniów. Mózg w tym stanie funkcjonuje, ale nie optymalnie. Podobnie jak lekko pijany kierowca — zdolny do jazdy, ale niebezpieczny. Czas reakcji ok. 487ms.',
+    you: 55, avg: 87,
+  },
+  6.5: {
+    head: '6–7 godzin — blisko, ale jednak za mało.',
+    body: '35% uczniów śpi tyle — to najliczniejsza grupa. Jedna godzina niedoboru dziennie to 7 godzin w tygodniu — prawie jedna dodatkowa noc snu długu. Twój mózg odbudowuje się częściowo, ale nie w pełni.',
+    you: 65, avg: 87,
+  },
+  7.5: {
+    head: '7–8 godzin — akceptowalne, ale poniżej zalecenia.',
+    body: 'Jesteś w lepszej 26% uczniów. Specjaliści zalecają 8–10h, więc wciąż brakuje Ci trochę. Ale różnica między 7h a 6h jest znacząca — Twój refleks i nastrój są wyraźnie lepsze niż większości kolegów.',
+    you: 75, avg: 87,
+  },
+  9: {
+    head: '8 godzin lub więcej — tak powinno wyglądać.',
+    body: 'Jesteś w 7% uczniów którzy śpią tyle ile powinni. Twój czas reakcji powinien być bliski 419ms, samopoczucie wyższe. Jeśli masz stałą godzinę zasypiania — jesteś naprawdę dobrze przygotowany na każdy dzień.',
+    you: 90, avg: 87,
+  }
+};
+
+function showSleepFeedback(btn, hours) {
+  const d = sleepData[hours];
+  const fb = document.getElementById('sleep-feedback');
+  fb.innerHTML = `
+    <div class="feedback-head">${d.head}</div>
+    <div class="feedback-body">${d.body}</div>
+    <div class="bar-compare">
+      <div class="compare-row">
+        <span class="compare-label">Ty</span>
+        <div class="compare-bar"><div class="compare-fill you" style="width:0%" data-w="${d.you}"></div></div>
+        <span class="compare-val">${hours === 9 ? '8h+' : hours + 'h'}</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">Zalecane</span>
+        <div class="compare-bar"><div class="compare-fill" style="width:0%" data-w="100"></div></div>
+        <span class="compare-val">9h</span>
+      </div>
+    </div>
+  `;
+  fb.classList.add('visible');
+  document.querySelectorAll('.sleep-opt').forEach(b => b.disabled = true);
+  btn.style.fontWeight = '700';
+  btn.style.borderColor = 'var(--ink)';
+  setTimeout(() => {
+    fb.querySelectorAll('.compare-fill').forEach(f => {
+      f.style.transition = 'width 0.9s ease';
+      f.style.width = f.dataset.w + '%';
+    });
+  }, 50);
+}
+
+// ─── QUIZ ──────────────────────────────────────────────────
+function answerQuiz(btn, correct) {
+  document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
+  const result = document.getElementById('quiz-result');
+  if (correct) {
+    btn.classList.add('correct');
+    result.className = 'quiz-result visible';
+    result.innerHTML = `
+      <span class="result-stat">Poprawnie!</span>
+      Tylko <strong>9% uczniów</strong> w naszej ankiecie wiedziało tę odpowiedź. 75% wskazało mózg — co jest intuicyjne, ale błędne. Jelita wytwarzają ~90% serotoniny przez oś jelitowo-mózgową. To oznacza, że Twoja dieta dosłownie decyduje o Twoim nastroju.
+    `;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-btn').forEach(b => {
+      if (b.textContent.trim() === 'W jelitach') b.classList.add('correct');
+    });
+    result.className = 'quiz-result wrong-result visible';
+    result.innerHTML = `
+      <span class="result-stat">Błędna odpowiedź — ale jesteś w dobrej grupie.</span>
+      <strong>75% uczniów</strong> w naszej ankiecie też wybrało mózg. Poprawna odpowiedź to jelita — wytwarzają ok. 90% serotoniny. To jeden z największych braków w wiedzy który odkryliśmy. Ma to ogromne znaczenie dla rozumienia wpływu diety na nastrój.
+    `;
+  }
+}
+
+// ─── SLEEP CALCULATOR ─────────────────────────────────────
+function calcSleep() {
+  const val = document.getElementById('wake-time').value;
+  if (!val) return;
+  const [h, m] = val.split(':').map(Number);
+  let totalMin = h * 60 + m - 9 * 60; // 9h = middle of 8-10h range
+  if (totalMin < 0) totalMin += 24 * 60;
+  const sleepH = Math.floor(totalMin / 60);
+  const sleepM = totalMin % 60;
+  const timeStr = `${String(sleepH).padStart(2,'0')}:${String(sleepM).padStart(2,'0')}`;
+  const result = document.getElementById('calc-result');
+  document.getElementById('calc-time').textContent = timeStr;
+  result.classList.add('visible');
+}
+calcSleep();
+</script>
+</body>
+</html>
